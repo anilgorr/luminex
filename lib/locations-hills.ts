@@ -297,7 +297,7 @@ export const hillPages: LocationPage[] = [
         h2: "How ordering works, step by step",
         body: ["Ordering windows for Bhutan through Luminex follows five steps:"],
         bullets: [
-          "Send your drawings or window sizes on WhatsApp (+975 1772 8800)",
+          "Send your drawings or window sizes on WhatsApp (+975 1712 8800)",
           "Luminex recommends systems and glass and quotes in rupees or ngultrum",
           "Confirm the order; the windows are made to your sizes",
           "Luminex delivers to your site — no paperwork for you",

@@ -16,13 +16,13 @@ export const site = {
   topbarText: "There's no better time than now to upgrade your windows and doors",
   phones: {
     india: ["+91 96099 88749", "+91 99335 81666"],
-    bhutan: ["+975 1772 8800"],
+    bhutan: ["+975 1712 8800"],
   },
   primaryPhone: "+91 96099 88749",
   // WhatsApp is the primary enquiry channel (client instruction).
   whatsapp: {
     india: { number: "919933581666", label: "India", display: "+91 99335 81666" },
-    bhutan: { number: "97517728800", label: "Bhutan", display: "+975 1772 8800" },
+    bhutan: { number: "97517128800", label: "Bhutan", display: "+975 1712 8800" },
   },
   emails: ["info@allyunitygroup.com", "ally.unity.group@gmail.com"],
   address: {
@@ -157,7 +157,7 @@ export const faqs = [
   },
   {
     q: "Do you have a partner or dealer in Bhutan?",
-    a: "Luminex does not work through dealers in Bhutan — it has its own Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, plus a 24x7 service team in Thimphu. Service calls in Bhutan are attended within 2 business days. Contact Luminex Bhutan on WhatsApp at +975 1772 8800.",
+    a: "Luminex does not work through dealers in Bhutan — it has its own Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, plus a 24x7 service team in Thimphu. Service calls in Bhutan are attended within 2 business days. Contact Luminex Bhutan on WhatsApp at +975 1712 8800.",
   },
   {
     q: "How much do uPVC windows cost?",
@@ -173,7 +173,7 @@ export const faqs = [
   },
   {
     q: "Can I see a sample before ordering?",
-    a: "Yes. You can see window and door samples at our Siliguri office, or message us on WhatsApp — India +91 99335 81666, Bhutan +975 1772 8800 — to arrange a sample viewing near you before you order.",
+    a: "Yes. You can see window and door samples at our Siliguri office, or message us on WhatsApp — India +91 99335 81666, Bhutan +975 1712 8800 — to arrange a sample viewing near you before you order.",
   },
   {
     q: "Where is your showroom in Siliguri?",

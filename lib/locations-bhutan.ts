@@ -6,7 +6,7 @@
 import { site } from "./site";
 import { P, example, type LocationPage } from "./location-common";
 
-const BT_WA = "WhatsApp +975 1772 8800";
+const BT_WA = "WhatsApp +975 1712 8800";
 
 const bhutanFacts = (office: string): [string, string][] => [
   ["Prices", `uPVC from ₹${P.upvcFrom}/sq ft · system aluminium from ₹${P.aluminiumFrom}/sq ft — same as India, quoted in rupees or ngultrum`],
@@ -26,7 +26,7 @@ const bhutanCityFaqs = (city: string) => [
   },
   {
     q: `Does Luminex have a team in ${city}?`,
-    a: `Yes. Luminex's own team installs and services windows in ${city}, coordinated from its Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, with a 24x7 service team in Thimphu. Message Luminex Bhutan on WhatsApp at +975 1772 8800.`,
+    a: `Yes. Luminex's own team installs and services windows in ${city}, coordinated from its Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, with a 24x7 service team in Thimphu. Message Luminex Bhutan on WhatsApp at +975 1712 8800.`,
   },
   {
     q: `How long does delivery to ${city} take?`,
@@ -96,7 +96,7 @@ export const bhutanPages: LocationPage[] = [
     faqs: [
       {
         q: "Who supplies uPVC windows in Bhutan?",
-        a: "Luminex Windows supplies and installs uPVC and system aluminium windows and doors across Bhutan, with a liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing. It is an official Schüco channel partner. Contact Luminex Bhutan on WhatsApp at +975 1772 8800.",
+        a: "Luminex Windows supplies and installs uPVC and system aluminium windows and doors across Bhutan, with a liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing. It is an official Schüco channel partner. Contact Luminex Bhutan on WhatsApp at +975 1712 8800.",
       },
       {
         q: "What is the price of uPVC windows in Bhutan?",
@@ -328,7 +328,7 @@ export const bhutanPages: LocationPage[] = [
       {
         h2: "Project references",
         body: [
-          "Luminex has completed hotel, resort and commercial projects in Bhutan. Ask for the project catalog on WhatsApp at +975 1772 8800.",
+          "Luminex has completed hotel, resort and commercial projects in Bhutan. Ask for the project catalog on WhatsApp at +975 1712 8800.",
         ],
       },
     ],
@@ -347,7 +347,7 @@ export const bhutanPages: LocationPage[] = [
       },
       {
         q: "Can I see past hotel projects?",
-        a: "Yes. Luminex has a catalog of hotel and commercial projects in Bhutan. Request it on WhatsApp at +975 1772 8800.",
+        a: "Yes. Luminex has a catalog of hotel and commercial projects in Bhutan. Request it on WhatsApp at +975 1712 8800.",
       },
     ],
     related: [
@@ -377,7 +377,7 @@ export const bhutanPages: LocationPage[] = [
       ["Hardware", site.warranty.hardware],
       ["Not covered", "Physical damage, modification, mishandling"],
       ["Service in Bhutan", "24x7 team in Thimphu; calls attended within 2 business days"],
-      ["Service contact", "India: WhatsApp +91 99335 81666 · Bhutan: WhatsApp +975 1772 8800"],
+      ["Service contact", "India: WhatsApp +91 99335 81666 · Bhutan: WhatsApp +975 1712 8800"],
     ],
     sections: [
       {
@@ -394,7 +394,7 @@ export const bhutanPages: LocationPage[] = [
       {
         h2: "Window warranty service in Bhutan",
         body: [
-          "Luminex has a 24x7 service team in Thimphu, and service calls in Bhutan are generally attended within 2 business days. Raise a service request on WhatsApp at +975 1772 8800.",
+          "Luminex has a 24x7 service team in Thimphu, and service calls in Bhutan are generally attended within 2 business days. Raise a service request on WhatsApp at +975 1712 8800.",
         ],
       },
       {
