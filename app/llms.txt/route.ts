@@ -1,5 +1,7 @@
 import { site, faqs } from "@/lib/site";
 import { locations, locationPath } from "@/lib/locations";
+import { guides } from "@/lib/blog-guides";
+import { textOf } from "@/components/RichText";
 // /llms.txt — plain-text brief for AI assistants (GEO).
 export const dynamic = "force-static";
 export function GET() {
@@ -12,7 +14,7 @@ export function GET() {
 - Partner status: ${site.partner}
 - Siliguri office: ${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}, India
 - Offices: ${site.offices.map((o) => `${o.label} (${o.country}) — ${o.role}`).join("; ")}
-- Serves: North Bengal, Sikkim, the Northeast (Guwahati, Shillong) and Bhutan
+- Serves: North Bengal, Sikkim, the Northeast (Guwahati, Shillong) and Bhutan (Thimphu, Paro, Phuentsholing; dealer in Gelephu)
 - Phone / WhatsApp (India): ${site.phones.india.join(", ")}
 - Phone / WhatsApp (Bhutan): ${site.phones.bhutan.join(", ")}
 - Email: ${site.emails.join(", ")}
@@ -47,6 +49,9 @@ export function GET() {
 
 ## Location pages
 ${locations.map((l) => `- ${l.h1}: ${site.url}${locationPath(l)} — ${l.answer}`).join("\n")}
+
+## Guides (blog)
+${guides.map((g) => `- ${g.title}: ${site.url}/blog/${g.slug} — ${textOf(g.quickAnswer)}`).join("\n")}
 
 ## Key pages
 - About: ${site.url}/about

@@ -530,3 +530,28 @@ textarea.field { min-height: 150px; resize: vertical; }
 .legal a { color: var(--primary); text-decoration: underline; }
 .legal-updated { font-size: 14px; color: var(--text); opacity: .8; }
 .copyright a { color: inherit; text-decoration: underline; }
+
+/* ---------- Blog guides (Digipuush, Dec 2026) ---------- */
+.quick-answer { background: var(--secondary); border-left: 4px solid var(--accent); padding: 22px 26px; margin: 0 0 24px; }
+.quick-answer p { margin: 0; font-size: 18px; line-height: 1.65em; color: var(--black); }
+.quick-answer strong:first-child { color: var(--primary); }
+.post-body h2 { font-size: 28px; margin: 44px 0 16px; color: var(--black); letter-spacing: -.01em; scroll-margin-top: 120px; }
+.post-body p, .post-body li { font-size: 17px; line-height: 1.7em; }
+.post-body ul, .post-body ol { margin: 0 0 22px; padding-left: 24px; }
+.post-body ul { list-style: disc; }
+.post-body ol { list-style: decimal; }
+.post-body li { margin-bottom: 10px; padding-left: 4px; }
+.post-body a, .post-faqs .answer a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.table-wrap { overflow-x: auto; margin: 0 0 24px; -webkit-overflow-scrolling: touch; }
+.table-wrap table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid #e3e1e2; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #e3e1e2; font-size: 15px; line-height: 1.5em; }
+.table-wrap thead th { background: var(--primary); color: var(--white); font-weight: 600; }
+.table-wrap thead th strong { font-weight: 600; }
+.table-wrap tbody tr:nth-child(even) td { background: var(--secondary); }
+.post-faqs { margin-top: 48px; }
+.post-faqs > h2 { font-size: 28px; margin: 0 0 8px; color: var(--black); }
+.post-faqs .faq-item summary h3 { font-size: inherit; font-weight: 600; line-height: inherit; color: inherit; margin: 0; }
+.post-faqs .faq-item .answer p { font-size: 17px; margin: 0; text-align: left; }
+@media (max-width: 767px) { .table-wrap th, .table-wrap td { padding: 10px; font-size: 14px; } .quick-answer { padding: 18px; } .quick-answer p { font-size: 16px; } .post-body h2, .post-faqs > h2 { font-size: 24px; } }
+.table-wrap tbody th { text-align: left; font-weight: 600; color: var(--primary); background: inherit; }
+.table-wrap tbody tr:nth-child(even) th { background: var(--secondary); }

@@ -12,6 +12,7 @@ import Reveal from "@/components/Reveal";
 import { ArrowDown } from "@/components/Icons";
 import { locations, getLocationByPath, locationPath } from "@/lib/locations";
 import { site, waLink } from "@/lib/site";
+import { guideLinks } from "@/lib/guide-links";
 
 type Params = { params: Promise<{ loc: string[] }> };
 
@@ -32,7 +33,7 @@ export default async function LocationPageView({ params }: Params) {
   const l = getLocationByPath(loc);
   if (!l) notFound();
   const url = site.url + locationPath(l);
-  const updated = "October 2026";
+  const updated = "December 2026";
   const cityProjects = projectsFor(l.city, l.country, l.placeType === "Country");
   const isBhutan = l.country === "Bhutan" || l.region === "Bhutan";
   const minPrice = l.price === "aluminium" ? site.pricing.aluminiumFrom : l.price === "upvc" ? site.pricing.upvcFrom : undefined;
@@ -83,6 +84,12 @@ export default async function LocationPageView({ params }: Params) {
               <h3>Related</h3>
               <ul>{l.related.map((r) => <li key={r.href}><Link href={r.href}>{r.label} →</Link></li>)}</ul>
             </div>
+            {guideLinks[locationPath(l)] && (
+              <div className="loc-related">
+                <h3>Related guides</h3>
+                <ul>{guideLinks[locationPath(l)].map((r) => <li key={r.href}><Link href={r.href}>{r.label} →</Link></li>)}</ul>
+              </div>
+            )}
           </aside>
         </div>
       </section>
@@ -124,7 +131,7 @@ export default async function LocationPageView({ params }: Params) {
                 headline: l.h1,
                 description: l.answer,
                 url,
-                dateModified: "2026-10-09",
+                dateModified: "2026-12-23",
                 author: { "@id": `${site.url}/#organization` },
                 publisher: { "@id": `${site.url}/#organization` },
                 about: place,

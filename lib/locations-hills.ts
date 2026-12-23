@@ -209,10 +209,10 @@ export const hillPages: LocationPage[] = [
     metaDescription:
       "Which windows work best in Bhutan? Double-glazed uPVC for Thimphu and Paro, rain-tight frames for Phuentsholing — with prices, glass options and frame comparisons.",
     answer:
-      "For most homes in Bhutan's high valleys, such as Thimphu and Paro, the best choice is multi-chamber uPVC windows with double glazing, adding low-E glass where heat loss matters most. In warmer, wetter southern towns like Phuentsholing, prioritise tight gaskets and drainage. System aluminium suits very large openings.",
+      "For most homes in Bhutan's high valleys, such as Thimphu and Paro, the best choice is multi-chamber uPVC windows with double glazing, adding low-E glass where heat loss matters most. In warmer, wetter southern towns like Phuentsholing and Gelephu, prioritise tight gaskets and drainage. System aluminium suits very large openings.",
     facts: [
       ["High valleys (Thimphu, Paro)", "uPVC + double glazing; low-E glass for maximum warmth"],
-      ["Southern towns (Phuentsholing)", "uPVC or system aluminium with tight gaskets and drainage; low-E glass against heat"],
+      ["Southern towns (Phuentsholing, Gelephu)", "uPVC or system aluminium with tight gaskets and drainage; low-E glass against heat"],
       ["Large openings / hotels", "System aluminium (incl. Schüco); acoustic glass for guest rooms"],
       ["Starting prices", `uPVC ₹${P.upvcFrom}/sq ft · system aluminium ₹${P.aluminiumFrom}/sq ft (same in ngultrum)`],
       ["Glass options", site.glassOptions.join(", ")],
@@ -290,7 +290,7 @@ export const hillPages: LocationPage[] = [
       ["Currency", "Rupees or ngultrum (pegged 1:1)"],
       ["Delivery", `To your site, ${site.leadTime} from order`],
       ["Installation", "Luminex's own teams in Thimphu, Paro and Phuentsholing"],
-      ["After-sales", "24x7 service team in Thimphu; calls attended within 2 business days"],
+      ["After-sales", "service team in Thimphu; calls attended within 2 business days"],
     ],
     sections: [
       {
@@ -328,7 +328,7 @@ export const hillPages: LocationPage[] = [
       },
       {
         q: "Who installs the windows in Bhutan?",
-        a: "Luminex's own installation teams based in Thimphu, Paro and Phuentsholing. After handover, a 24x7 service team in Thimphu handles service calls, generally within 2 business days.",
+        a: "Luminex's Bhutan-based installation teams, supported by teams from India that travel in for larger jobs. After handover, a service team in Thimphu handles service calls, generally within 2 business days.",
       },
     ],
     related: [

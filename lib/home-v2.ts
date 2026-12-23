@@ -99,7 +99,7 @@ export const reasons = [
   { title: "Our own installation teams", text: "Teams in Siliguri, Thimphu, Paro and Phuentsholing measure, fit and service every window." },
   { title: "Warranty you can read", text: "Up to 25 years on profiles, 15 years on glass and 5 years on hardware. Physical damage, modification and mishandling are excluded." },
   { title: "Built for this climate", text: "Multi-chamber profiles, airtight seals and double, low-E or acoustic glass for monsoon rain, hill winters and traffic noise." },
-  { title: "Service in Bhutan", text: "A 24x7 service team in Thimphu attends service calls within 2 business days. No extra paperwork for Bhutan customers." },
+  { title: "Service in Bhutan", text: "A service team in Thimphu attends service calls within 2 business days. No extra paperwork for Bhutan customers." },
   { title: "30–60 days, order to install", text: "The same timeline across North Bengal, Sikkim and Bhutan, from order to installed windows." },
 ];
 
@@ -110,7 +110,7 @@ export const glance: [string, string][] = [
   ["Profile warranty", "Up to 25 years"],
   ["Glass", "Saint-Gobain: double glazing, low-E, toughened, acoustic"],
   ["Offices", "Siliguri, India and Thimphu, Bhutan"],
-  ["Bhutan service", "24x7 team, calls attended within 2 business days"],
+  ["Bhutan service", "Service team in Thimphu, calls attended within 2 business days"],
 ];
 
 // Homepage FAQ: no prices, corrected lead time, no Guwahati. FAQPage schema stays on /faq only.

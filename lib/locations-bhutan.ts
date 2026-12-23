@@ -1,5 +1,5 @@
 // Step 3 — Bhutan pages. Facts confirmed by Luminex (9 Oct 2026): offices with installation teams
-// in Thimphu, Paro and Phuentsholing; 24x7 service team in Thimphu; service calls attended within
+// in Thimphu, Paro and Phuentsholing; service team in Thimphu; service calls attended within
 // 2 business days; same prices as India, quoted in rupees or ngultrum; no extra paperwork for the
 // customer; delivered to site in 30–60 days. TODO(client): street addresses for each Bhutan office.
 
@@ -13,7 +13,7 @@ const bhutanFacts = (office: string): [string, string][] => [
   ["In Bhutan", office],
   ["Delivery and installation", `${site.leadTime} from order, delivered to your site`],
   ["Paperwork", "None for the customer — Luminex handles delivery to site"],
-  ["Service", "24x7 service team in Thimphu; calls attended within 2 business days"],
+  ["Service", "service team in Thimphu; calls attended within 2 business days"],
   ["Warranty", "Profiles 15–25 years (by brand) · glass 15 years · hardware 5 years, from the date of installation"],
   ["Brands", "Schüco, Luminex and Fenova profiles · Saint-Gobain glass · Schüco, Pego, Kinlong hardware"],
   ["Partner status", site.partner],
@@ -26,7 +26,7 @@ const bhutanCityFaqs = (city: string) => [
   },
   {
     q: `Does Luminex have a team in ${city}?`,
-    a: `Yes. Luminex's own team installs and services windows in ${city}, coordinated from its Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, with a 24x7 service team in Thimphu. Message Luminex Bhutan on WhatsApp at +975 1712 8800.`,
+    a: `Yes. Luminex's own team installs and services windows in ${city}, coordinated from its Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, with a service team in Thimphu. Message Luminex Bhutan on WhatsApp at +975 1712 8800.`,
   },
   {
     q: `How long does delivery to ${city} take?`,
@@ -34,7 +34,7 @@ const bhutanCityFaqs = (city: string) => [
   },
   {
     q: `Who services Luminex windows in ${city}?`,
-    a: "Luminex's own team. A 24x7 service team is based in Thimphu, and service calls in Bhutan are generally attended within 2 business days.",
+    a: "Luminex's own team. A service team is based in Thimphu, and service calls in Bhutan are generally attended within 2 business days.",
   },
 ];
 
@@ -53,13 +53,13 @@ export const bhutanPages: LocationPage[] = [
     metaDescription:
       "Luminex supplies and installs uPVC and system aluminium windows and doors across Bhutan, with a coordination desk in Thimphu and teams in Paro and Phuentsholing. From ₹495/sq ft, delivered in 30–60 days, no paperwork for you.",
     answer:
-      "Luminex Windows supplies and installs uPVC and system aluminium windows and doors across Bhutan, with a liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing. uPVC windows start at ₹495 per sq ft — the same as in India — delivered to site in 30–60 days with no paperwork for the customer.",
+      "Luminex Windows supplies and installs uPVC and system aluminium windows and doors across Bhutan, with a liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, and a dealer in Gelephu. uPVC windows start at ₹495 per sq ft — the same as in India — delivered to site in 30–60 days with no paperwork for the customer.",
     facts: bhutanFacts("Thimphu, Paro and Phuentsholing"),
     sections: [
       {
         h2: "Windows and doors across Bhutan",
         body: [
-          "Luminex is an official Schüco channel partner with a Bhutan liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing. Homes, hotels and commercial buildings across Bhutan are served from these offices, backed by the Siliguri office in India.",
+          "Luminex is an official Schüco channel partner with a Bhutan liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing. Luminex also has a dealer in Gelephu. Homes, hotels and commercial buildings across Bhutan are served from these offices, backed by the Siliguri office in India. Installation is done by Bhutan-based teams, supported by teams from India that travel in for larger jobs.",
         ],
         bullets: [
           "uPVC sliding and casement windows",
@@ -108,7 +108,7 @@ export const bhutanPages: LocationPage[] = [
       },
       {
         q: "How does window warranty service work in Bhutan?",
-        a: "Luminex has a 24x7 service team in Thimphu, and service calls in Bhutan are generally attended within 2 business days. Profiles carry a 15–25 year warranty, glass 15 years and hardware 5 years.",
+        a: "Luminex has a service team in Thimphu, and service calls in Bhutan are generally attended within 2 business days. Profiles carry a 15–25 year warranty, glass 15 years and hardware 5 years.",
       },
     ],
     related: [
@@ -131,12 +131,12 @@ export const bhutanPages: LocationPage[] = [
     product: "Windows and doors",
     price: "upvc",
     h1: "uPVC and Aluminium Windows in Thimphu",
-    metaTitle: "uPVC Windows in Thimphu — Local Desk & 24x7 Service, From ₹495/sq ft",
+    metaTitle: "uPVC Windows in Thimphu — Local Desk & Service, From ₹495/sq ft",
     metaDescription:
-      "uPVC, aluminium, sliding and casement windows in Thimphu from Luminex — Bhutan coordination desk in Changbangdu, own installation team and 24x7 service. From ₹495/sq ft, installed in 30–60 days.",
+      "uPVC, aluminium, sliding and casement windows in Thimphu from Luminex — Bhutan coordination desk in Changbangdu, own installation team and local service. From ₹495/sq ft, installed in 30–60 days.",
     answer:
-      "Luminex Windows has its Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, with an installation team and a 24x7 service team. It supplies uPVC windows from ₹495 per sq ft and system aluminium windows from ₹950 per sq ft — sliding and casement — installed within 30–60 days. Luminex is an official Schüco channel partner.",
-    facts: bhutanFacts("Bhutan Liaison & Coordination Desk, Changbangdu, Thimphu · installation team · 24x7 service team"),
+      "Luminex Windows has its Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, with an installation team and a service team. It supplies uPVC windows from ₹495 per sq ft and system aluminium windows from ₹950 per sq ft — sliding and casement — installed within 30–60 days. Luminex is an official Schüco channel partner.",
+    facts: bhutanFacts("Bhutan Liaison & Coordination Desk, Changbangdu, Thimphu · installation team · service team"),
     sections: [
       {
         h2: "uPVC window prices in Thimphu",
@@ -159,7 +159,7 @@ export const bhutanPages: LocationPage[] = [
       {
         h2: "Window manufacturers and suppliers in Thimphu",
         body: [
-          "Luminex supplies directly through its Thimphu desk in Changbangdu: the same company measures, supplies, installs and services your windows. Its 24x7 service team is based in Thimphu.",
+          "Luminex supplies directly through its Thimphu desk in Changbangdu: the same company measures, supplies, installs and services your windows. Its service team is based in Thimphu.",
         ],
       },
       {
@@ -223,6 +223,12 @@ export const bhutanPages: LocationPage[] = [
           "Low-E or double glazing to keep rooms cooler",
         ],
       },
+      {
+        h2: "Windows in Gelephu",
+        body: [
+          "Luminex has a dealer in Gelephu. Gelephu lies in the same warm, humid south as Phuentsholing, so the same advice applies: rain-tight uPVC or system aluminium windows, good drainage and low-E glass. Prices are the same as in the rest of Bhutan and India.",
+        ],
+      },
     ],
     faqs: bhutanCityFaqs("Phuentsholing"),
     related: [
@@ -246,7 +252,7 @@ export const bhutanPages: LocationPage[] = [
     metaDescription:
       "uPVC and aluminium windows and doors in Paro from Luminex — own installation team, from ₹495/sq ft, delivered in 30–60 days. Official Schüco channel partner.",
     answer:
-      "Luminex Windows supplies and installs windows in Paro with its own installation team, supplying uPVC and system aluminium windows and doors — including sliding windows. uPVC windows start at ₹495 per sq ft and are installed within 30–60 days. Luminex is an official Schüco channel partner, with a 24x7 service team in Thimphu.",
+      "Luminex Windows supplies and installs windows in Paro with its own installation team, supplying uPVC and system aluminium windows and doors — including sliding windows. uPVC windows start at ₹495 per sq ft and are installed within 30–60 days. Luminex is an official Schüco channel partner, with a service team in Thimphu.",
     facts: bhutanFacts("Installation team serving Paro · coordination desk in Changbangdu, Thimphu"),
     sections: [
       {
@@ -295,14 +301,14 @@ export const bhutanPages: LocationPage[] = [
     h1: "Windows and Doors for Hotel Projects in Bhutan",
     metaTitle: "Windows for Hotel Projects in Bhutan — Acoustic Glass, Local Teams",
     metaDescription:
-      "uPVC and system aluminium windows and doors for hotels and resorts in Bhutan. Acoustic and double glazing, own installation teams in Thimphu, Paro and Phuentsholing, 24x7 service.",
+      "uPVC and system aluminium windows and doors for hotels and resorts in Bhutan. Acoustic and double glazing, own installation teams in Thimphu, Paro and Phuentsholing, local service.",
     answer:
-      "Luminex Windows supplies and installs windows and doors for hotels, resorts and commercial projects in Bhutan, using uPVC and system aluminium — including Schüco systems — with acoustic, double and low-E glass. Its own teams in Thimphu, Paro and Phuentsholing install, and a 24x7 Thimphu team services the windows after handover.",
+      "Luminex Windows supplies and installs windows and doors for hotels, resorts and commercial projects in Bhutan, using uPVC and system aluminium — including Schüco systems — with acoustic, double and low-E glass. Its own teams in Thimphu, Paro and Phuentsholing install, and a Thimphu team services the windows after handover.",
     facts: [
       ["Systems", "uPVC and system aluminium windows and doors, including Schüco systems"],
       ["Glass", "Saint-Gobain — acoustic, double glazing, low-E, toughened"],
       ["Installation", "Luminex's own teams in Thimphu, Paro and Phuentsholing"],
-      ["After handover", "24x7 service team in Thimphu; calls attended within 2 business days"],
+      ["After handover", "service team in Thimphu; calls attended within 2 business days"],
       ["Prices", `uPVC from ₹${P.upvcFrom}/sq ft · system aluminium from ₹${P.aluminiumFrom}/sq ft; project pricing on request`],
       ["Delivery", `${site.leadTime} from order, delivered to site, no paperwork for the client`],
       ["Project references", "Hotel and commercial project catalog available on request"],
@@ -335,7 +341,7 @@ export const bhutanPages: LocationPage[] = [
     faqs: [
       {
         q: "Who supplies windows for hotel projects in Bhutan?",
-        a: "Luminex Windows supplies and installs uPVC and system aluminium windows and doors for hotels and resorts in Bhutan, with its own teams in Thimphu, Paro and Phuentsholing and a 24x7 service team in Thimphu. It is an official Schüco channel partner.",
+        a: "Luminex Windows supplies and installs uPVC and system aluminium windows and doors for hotels and resorts in Bhutan, with its own teams in Thimphu, Paro and Phuentsholing and a service team in Thimphu. It is an official Schüco channel partner.",
       },
       {
         q: "What glass is best for hotel rooms?",
@@ -370,13 +376,13 @@ export const bhutanPages: LocationPage[] = [
     metaDescription:
       "Luminex window warranty: profiles 15–25 years by brand, glass 15 years, hardware 5 years. What's covered, what isn't, and how service works in India and Bhutan.",
     answer:
-      "Luminex windows and doors carry a profile warranty of 15 to 25 years depending on the profile brand, a 15-year warranty on glass and a 5-year warranty on hardware. Physical damage, modification and mishandling are not covered. In Bhutan, a 24x7 team in Thimphu attends service calls within 2 business days.",
+      "Luminex windows and doors carry a profile warranty of 15 to 25 years depending on the profile brand, a 15-year warranty on glass and a 5-year warranty on hardware. Physical damage, modification and mishandling are not covered. In Bhutan, a service team in Thimphu attends service calls within 2 business days.",
     facts: [
       ["Profiles", site.warranty.profile],
       ["Glass", site.warranty.glass],
       ["Hardware", site.warranty.hardware],
       ["Not covered", "Physical damage, modification, mishandling"],
-      ["Service in Bhutan", "24x7 team in Thimphu; calls attended within 2 business days"],
+      ["Service in Bhutan", "Service team in Thimphu; calls attended within 2 business days"],
       ["Service contact", "India: WhatsApp +91 99335 81666 · Bhutan: WhatsApp +975 1712 8800"],
     ],
     sections: [
@@ -394,7 +400,7 @@ export const bhutanPages: LocationPage[] = [
       {
         h2: "Window warranty service in Bhutan",
         body: [
-          "Luminex has a 24x7 service team in Thimphu, and service calls in Bhutan are generally attended within 2 business days. Raise a service request on WhatsApp at +975 1712 8800.",
+          "Luminex has a service team in Thimphu, and service calls in Bhutan are generally attended within 2 business days. Raise a service request on WhatsApp at +975 1712 8800.",
         ],
       },
       {
@@ -415,7 +421,7 @@ export const bhutanPages: LocationPage[] = [
       },
       {
         q: "How quickly are service calls attended in Bhutan?",
-        a: "Luminex has a 24x7 service team in Thimphu, and service calls in Bhutan are generally attended within 2 business days.",
+        a: "Luminex has a service team in Thimphu, and service calls in Bhutan are generally attended within 2 business days.",
       },
     ],
     related: [

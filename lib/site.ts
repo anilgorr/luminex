@@ -44,7 +44,7 @@ export const site = {
   // Offices with their own staff and installation teams (Guwahati is served from Siliguri).
   offices: [
     { city: "Siliguri", country: "India", label: "Siliguri", role: "Office and samples" },
-    { city: "Thimphu", country: "Bhutan", label: "Bhutan Liaison & Coordination Desk — Changbangdu, Thimphu", role: "Coordination desk, installation team and 24x7 service team" },
+    { city: "Thimphu", country: "Bhutan", label: "Bhutan Liaison & Coordination Desk — Changbangdu, Thimphu", role: "Coordination desk, installation team and service team" },
   ],
   areaServed: ["India", "Bhutan"],
   social: {
@@ -71,7 +71,7 @@ export const site = {
     hardware: ["Schüco", "Pego", "Luminex", "Kinlong"],
   },
   glassOptions: ["Double glazing", "Low-E glass", "Toughened glass", "Acoustic glass"],
-  bhutanService: "A 24x7 service team in Thimphu; service calls are attended within 2 business days.",
+  bhutanService: "A service team in Thimphu; service calls are attended within 2 business days.",
 };
 
 export const waLink = (region: "india" | "bhutan", text = "Hi Luminex, I'd like a quote for windows / doors.") =>
@@ -133,7 +133,7 @@ export const reasons = [
   {
     icon: "/images/I2.png",
     title: "Peace Of Mind Warranties",
-    text: "Profiles carry a 15–25 year warranty depending on the brand, glass 15 years and hardware 5 years. In Bhutan, a 24x7 service team in Thimphu attends service calls within 2 business days.",
+    text: "Profiles carry a 15–25 year warranty depending on the brand, glass 15 years and hardware 5 years. In Bhutan, a service team in Thimphu attends service calls within 2 business days.",
   },
   {
     icon: "/images/I4.png",
@@ -157,7 +157,7 @@ export const faqs = [
   },
   {
     q: "Do you have a partner or dealer in Bhutan?",
-    a: "Luminex does not work through dealers in Bhutan — it has its own Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, plus a 24x7 service team in Thimphu. Service calls in Bhutan are attended within 2 business days. Contact Luminex Bhutan on WhatsApp at +975 1712 8800.",
+    a: "Luminex has its own Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, plus a service team in Thimphu. It also has a dealer in Gelephu. Service calls in Bhutan are attended within 2 business days. Contact Luminex Bhutan on WhatsApp at +975 1712 8800.",
   },
   {
     q: "How much do uPVC windows cost?",

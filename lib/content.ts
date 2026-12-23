@@ -1,3 +1,5 @@
+import { guides, PUBLISHED } from "./blog-guides";
+import type { RichNode } from "@/components/RichText";
 // Page content for product pages and the blog.
 // Copy here is original; the live doors page contained text referencing another
 // manufacturer ("Lux", "Alberta"), which has been replaced.
@@ -74,10 +76,35 @@ export type Post = {
   updated?: string; // shown as "Last updated" and used as dateModified
   author?: string; // key in lib/authors.ts; without it the post is credited to Luminex Windows
   body: { h?: string; p: string }[];
+  // Set on the Digipuush guides (lib/blog-guides.ts):
+  seoTitle?: string;
+  description?: string;
+  quickAnswer?: RichNode[]; // first paragraph under the H1, in a highlighted box
+  rich?: RichNode[]; // article body from the document
+  words?: number;
+  faqs?: { q: string; a: RichNode[] }[]; // shown on the page and output as FAQPage JSON-LD
+  imageAlt?: string;
 };
 
-// Placeholder posts — replace with the client's real articles.
+const guidePosts: Post[] = guides.map((g) => ({
+  slug: g.slug,
+  title: g.title,
+  excerpt: g.description,
+  image: g.image,
+  imageAlt: g.imageAlt,
+  date: PUBLISHED,
+  body: [],
+  seoTitle: g.seoTitle,
+  description: g.description,
+  quickAnswer: g.quickAnswer,
+  rich: g.body,
+  words: g.words,
+  faqs: g.faqs,
+}));
+
+// The three general posts below came with the first build; the client's guides are listed first.
 export const posts: Post[] = [
+  ...guidePosts,
   {
     slug: "energy-efficient-door-design",
     title: "Enhancing Energy Efficiency in Door Design",
