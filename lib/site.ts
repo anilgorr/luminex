@@ -8,6 +8,7 @@ export const site = {
   name: "Luminex Windows",
   shortName: "Luminex",
   tagline: "Windows to the World, Doors to Your Dreams.",
+  bingVerification: "", // msvalidate.01 code from Bing Webmaster Tools (pending from Digipuush)
   // Single official address: no www (Digipuush guide, 23 Nov 2026). www 301-redirects here.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://luminexwindow.com",
   description:

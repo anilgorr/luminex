@@ -178,7 +178,7 @@ export default function DesignDView({ light = false, chrome = true }: { light?: 
           <div className={s.posts}>
             {latestPosts.map((p) => (
               <article key={p.slug}>
-                <Link href={`/blog/${p.slug}`} className={s.postImg} aria-hidden="true" tabIndex={-1}><Image src={p.image} alt="" aria-hidden="true" width={1200} height={630} sizes="(max-width: 900px) 100vw, 33vw" /></Link>
+                <Link href={`/blog/${p.slug}`} className={s.postImg} aria-hidden="true" tabIndex={-1}><Image src={p.image} alt={p.title} width={1200} height={630} sizes="(max-width: 900px) 100vw, 33vw" /></Link>
                 <h3><Link href={`/blog/${p.slug}`}>{p.title}</Link></h3>
                 <p>{p.excerpt}</p>
               </article>

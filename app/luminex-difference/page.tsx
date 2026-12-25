@@ -16,7 +16,7 @@ export const metadata: Metadata = metaFor("/luminex-difference", {
 export default function Difference() {
   return (
     <>
-      <PageHeader image="/images/headers/difference-glazed-pavilion.jpg" title="Luminex Difference" crumbs={[{ label: "Luminex Difference" }]} />
+      <PageHeader image="/images/headers/difference-glazed-pavilion.jpg" title="Luminex Difference" crumbs={[{ label: "Luminex Difference" }]} path="/luminex-difference" imageAlt="Glass curtain wall under a timber-clad roof" />
       <section className="section reasons">
         <div className="container">
           <SectionTitle eyebrow="Choose Luminex" title="So many reasons to choose Luminex" center />

@@ -258,7 +258,7 @@ export const bhutanPages: LocationPage[] = [
       {
         h2: "uPVC window and door dealers in Paro",
         body: [
-          "Luminex works directly rather than through resellers: its team measures, supplies, installs and services uPVC and system aluminium windows and doors.",
+          "Luminex’s own team measures, supplies, installs and services uPVC and system aluminium windows and doors in Paro, coordinated from its desk in Changbangdu, Thimphu.",
         ],
       },
       {

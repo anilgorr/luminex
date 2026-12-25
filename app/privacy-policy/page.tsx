@@ -18,7 +18,7 @@ export default function PrivacyPolicy() {
   const email = site.emails[0];
   return (
     <>
-      <PageHeader title="Privacy Policy" crumbs={[{ label: "Privacy Policy" }]} />
+      <PageHeader title="Privacy Policy" crumbs={[{ label: "Privacy Policy" }]} path="/privacy-policy" />
       <section className="section legal">
         <div className="container" style={{ maxWidth: 860 }}>
           <p className="legal-updated">Last updated: {UPDATED}</p>

@@ -38,7 +38,7 @@ export default async function PostPage({ params }: Params) {
 
   return (
     <>
-      <PageHeader title={p.title} crumbs={[{ label: "Blog", href: "/blog" }, { label: p.title }]} />
+      <PageHeader title={p.title} crumbs={[{ label: "Blog", href: "/blog" }, { label: p.title }]} path={`/blog/${p.slug}`} />
       <section className="section">
         <article className="article container">
           {p.quickAnswer && (

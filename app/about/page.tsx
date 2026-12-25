@@ -24,7 +24,7 @@ const facilities = [
 export default function About() {
   return (
     <>
-      <PageHeader image="/images/headers/about-glazed-interior.jpg" title="About us" crumbs={[{ label: "About us" }]} />
+      <PageHeader image="/images/headers/about-glazed-interior.jpg" title="About us" crumbs={[{ label: "About us" }]} path="/about" imageAlt="Modern interior with large glazed windows and doors" />
       <section className="section section-bg-lines">
         <div className="container grid-2">
           <Reveal>
@@ -33,12 +33,13 @@ export default function About() {
                 {/* Not the hallway photo: that one is the first homepage slide (client, 2 Nov). */}
                 <Image src="/images/luminex-about.jpg" alt="Corner of a house with white multi-pane uPVC casement windows" width={430} height={623} sizes="(max-width: 991px) 90vw, 430px" />
               </div>
-              <div className="customer-badge"><strong>98%</strong><span>Happy Customer</span></div>
+              <div className="customer-badge"><strong>Schüco</strong><span>Official channel partner</span></div>
             </div>
           </Reveal>
           <div>
             <SectionTitle eyebrow="About us" title="Expertise in windows & doors for every style">
               <p>Partner with a company dedicated to excellence in window and door installations, ensuring each project is handled with precision and care. From design and manufacturing to installation, Luminex® delivers windows and doors that look beautiful and perform for decades.</p>
+              <p>Luminex Windows supplies and installs premium uPVC and system aluminium windows and doors from its office in Salugara, Siliguri. Luminex is an official Schüco channel partner and an authorised Fenova partner, serving North Bengal, Sikkim, the Northeast and Bhutan, with a coordination desk in Changbangdu, Thimphu, and a dealer in Gelephu. uPVC windows start at ₹495 per sq ft and system aluminium at ₹950 per sq ft, with the same prices in India and Bhutan. Every window is measured, made to size and installed by Luminex’s own teams within 30–60 days.</p>
             </SectionTitle>
             <div style={{ display: "grid", gap: 20, marginBottom: 30 }}>
               <Reveal><div className="mv-card"><img src="/images/icon-about-item-1.svg" alt="" aria-hidden="true" /><div><h3>Our mission</h3><p>We aim to transform homes and businesses with high-quality window and door solutions that enhance aesthetics and improve energy efficiency.</p></div></div></Reveal>
@@ -70,8 +71,8 @@ export default function About() {
         <div className="container grid-2">
           <Reveal>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
-              <div className="shine"><Image src="/images/luminex-whywork1.jpg" alt="Luminex window installation" width={350} height={400} /></div>
-              <div className="shine" style={{ marginTop: 60 }}><Image src="/images/luminex-whywork2.jpg" alt="Luminex uPVC window" width={350} height={400} /></div>
+              <div className="shine"><Image src="/images/luminex-whywork1.jpg" alt="Installer fitting a window frame" width={350} height={400} /></div>
+              <div className="shine" style={{ marginTop: 60 }}><Image src="/images/luminex-whywork2.jpg" alt="Close-up of a uPVC window" width={350} height={400} /></div>
             </div>
           </Reveal>
           <div>
@@ -81,12 +82,14 @@ export default function About() {
             <ul className="check-list">
               <li>Unmatched quality</li><li>Expert craftsmanship</li><li>Customized solutions</li><li>Energy efficiency</li>
             </ul>
-            <div className="stats">
-              <div className="stat"><strong>1K+</strong><span>Trusted customers</span></div>
-              <div className="stat"><strong>98%</strong><span>Happy customers</span></div>
-              <div className="stat"><strong>15 yrs</strong><span>Limited warranty</span></div>
+            {/* Client-confirmed facts only (Digipuush fix list, 24 Dec: the old "98% happy customers" had nothing behind it). */}
+            <div className="stats stats-4">
+              <div className="stat"><strong>Schüco</strong><span>Official channel partner</span></div>
+              <div className="stat"><strong>55,000 sq ft</strong><span>Wooden-finish uPVC windows for Bhutan’s Gyalsung Academy (with Fenova)</span></div>
+              <div className="stat"><strong>30–60 days</strong><span>From order to installation across India and Bhutan</span></div>
+              <div className="stat"><strong>Up to 25 yrs</strong><span>Profile warranty</span></div>
             </div>
-            <div style={{ marginTop: 40 }}><Link href="/contact" className="btn">Learn More</Link></div>
+            <div style={{ marginTop: 40 }}><Link href="/contact" className="btn">Talk to our team</Link></div>
           </div>
         </div>
       </section>

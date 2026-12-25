@@ -43,7 +43,7 @@ export default async function LocationPageView({ params }: Params) {
 
   return (
     <>
-      <PageHeader title={l.h1} crumbs={l.crumbs ?? [{ label: l.city }, { label: l.product }]} />
+      <PageHeader title={l.h1} crumbs={l.crumbs ?? [{ label: l.city }, { label: l.product }]} path={locationPath(l)} />
 
       <section className="section section-bg-lines">
         <div className="container grid-2" style={{ alignItems: "start" }}>

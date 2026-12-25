@@ -555,3 +555,9 @@ textarea.field { min-height: 150px; resize: vertical; }
 @media (max-width: 767px) { .table-wrap th, .table-wrap td { padding: 10px; font-size: 14px; } .quick-answer { padding: 18px; } .quick-answer p { font-size: 16px; } .post-body h2, .post-faqs > h2 { font-size: 24px; } }
 .table-wrap tbody th { text-align: left; font-weight: 600; color: var(--primary); background: inherit; }
 .table-wrap tbody tr:nth-child(even) th { background: var(--secondary); }
+/* About: four client-confirmed stats (24 Dec) */
+.stats.stats-4 { grid-template-columns: repeat(2, 1fr); gap: 28px 30px; }
+.stats.stats-4 .stat strong { font-size: 34px; margin-bottom: 6px; }
+.stats.stats-4 .stat span { text-transform: none; display: block; line-height: 1.45em; }
+.customer-badge strong { font-size: 34px; }
+@media (max-width: 767px) { .customer-badge strong { font-size: 26px; } .stats.stats-4 { grid-template-columns: 1fr 1fr; } .stats.stats-4 .stat strong { font-size: 26px; } }

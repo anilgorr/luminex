@@ -1,5 +1,6 @@
 import { guides, PUBLISHED } from "./blog-guides";
 import type { RichNode } from "@/components/RichText";
+import { rewritePosts } from "./blog-posts-rewrites";
 // Page content for product pages and the blog.
 // Copy here is original; the live doors page contained text referencing another
 // manufacturer ("Lux", "Alberta"), which has been replaced.
@@ -102,47 +103,24 @@ const guidePosts: Post[] = guides.map((g) => ({
   faqs: g.faqs,
 }));
 
-// The three general posts below came with the first build; the client's guides are listed first.
-export const posts: Post[] = [
-  ...guidePosts,
-  {
-    slug: "energy-efficient-door-design",
-    title: "Enhancing Energy Efficiency in Door Design",
-    excerpt: "Discover eco-friendly door solutions that improve insulation and reduce energy costs…",
-    image: "/images/blog/cover-energy.jpg",
-    date: "2026-01-15",
-    updated: "2026-11-23",
-    body: [
-      { p: "Doors are one of the biggest sources of heat gain and air leakage in a home. Choosing an insulated door system with proper seals can noticeably reduce air-conditioning load." },
-      { h: "What makes a door energy efficient?", p: "An insulated core, multi-chamber frame, continuous weather gaskets and double-glazed panels all reduce heat transfer. Correct installation that seals the gap between frame and wall matters just as much." },
-      { h: "Which material should you choose?", p: "uPVC gives the best insulation for its price, aluminium-clad doors add strength and slim profiles, and fibreglass resists warping in humid climates." },
-    ],
-  },
-  {
-    slug: "window-aesthetics-trends",
-    title: "Exploring the Latest Trends in Window Aesthetics and Styles",
-    excerpt: "From classic to contemporary, see how different styles enhance your home's appeal…",
-    image: "/images/blog/cover-trends.jpg",
-    date: "2026-02-10",
-    updated: "2026-11-23",
-    body: [
-      { p: "Windows shape how a home looks from the street and how it feels inside. Today's trends favour larger glass, slimmer frames and colours beyond plain white." },
-      { h: "Slim frames and big glass", p: "System aluminium and reinforced uPVC profiles make floor-to-ceiling windows practical without sacrificing insulation." },
-      { h: "Colour and finish", p: "Woodgrain foils, anthracite grey and black frames give uPVC windows a premium, architectural look." },
-    ],
-  },
-  {
-    slug: "durable-window-frame-materials",
-    title: "Durable Materials for Lasting Window Frames",
-    excerpt: "Learn about materials like aluminum and wood, each bringing unique benefits…",
-    image: "/images/blog/cover-materials.jpg",
-    date: "2026-03-05",
-    updated: "2026-11-23",
-    body: [
-      { p: "The frame material decides how long a window lasts, how much maintenance it needs and how well it insulates." },
-      { h: "uPVC", p: "Rot-proof, rust-proof and low maintenance with excellent insulation — the best all-round choice for most Indian homes." },
-      { h: "Aluminium", p: "Very strong and slim, ideal for large openings; choose thermal-break systems for better insulation." },
-      { h: "Wood", p: "Beautiful but needs regular treatment to resist moisture, termites and swelling." },
-    ],
-  },
+// The three general posts from the first build, rewritten by Digipuush (fix list, 24 Dec 2026):
+// same URLs, title tags and descriptions; new H1, body and FAQs from lib/blog-posts-rewrites.ts.
+const REWRITTEN = "2026-12-25";
+const general: { slug: string; image: string; date: string; excerpt: string }[] = [
+  { slug: "energy-efficient-door-design", image: "/images/blog/cover-energy.jpg", date: "2026-01-15",
+    excerpt: "How insulated frames, double or low-E glass, gaskets and multi-point locks keep heat and cold out, and how uPVC and aluminium doors compare." },
+  { slug: "window-aesthetics-trends", image: "/images/blog/cover-trends.jpg", date: "2026-02-10",
+    excerpt: "Bigger glass, slimmer frames, wood-finish and dark frame colours, tilt-and-turn windows and clear performance glass: the trends and how to choose." },
+  { slug: "durable-window-frame-materials", image: "/images/blog/cover-materials.jpg", date: "2026-03-05",
+    excerpt: "uPVC vs system aluminium vs wood window frames, compared on durability, insulation, maintenance and cost." },
 ];
+const rewritten: Post[] = general.map((g) => {
+  const r = rewritePosts.find((x) => x.slug === g.slug)!;
+  return {
+    slug: g.slug, title: r.title, excerpt: g.excerpt, image: g.image, date: g.date, updated: REWRITTEN, body: [],
+    seoTitle: r.seoTitle, description: r.description, quickAnswer: r.quickAnswer, rich: r.body, words: r.words, faqs: r.faqs,
+  };
+});
+
+// The client's 14 guides first, then the three general posts.
+export const posts: Post[] = [...guidePosts, ...rewritten];

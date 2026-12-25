@@ -2,13 +2,22 @@
 """Turn the Digipuush blog-post .docx (pandoc HTML) into lib/blog-posts.ts.
 
 Usage: pandoc posts.docx -t html -o posts.html && python3 scripts/import-blog-docx.py posts.html lib/blog-posts.ts
-Each post starts at a "BLOG POST N OF M" paragraph, then a publishing table (URL slug, SEO title,
-meta description, keywords), then the article from H1 to its FAQs.
+Reads both Digipuush formats: the "14 Blog Posts" document (publishing table with "URL slug", then an H1)
+and the fix list's Appendix A (table with "URL (keep)", then an "H1: ..." paragraph and H3 sections).
+Each post runs from its publishing table to the next one; FAQs follow a "FAQs" heading.
+Optional third argument: the exported constant's name (default guidePosts).
 """
 import json, re, sys
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 src, out = sys.argv[1], sys.argv[2]
+export_name = sys.argv[3] if len(sys.argv) > 3 else "guidePosts"
+
+# Copy corrections Digipuush sent after the document (fix list, 24 Dec 2026). Applied to the article HTML.
+CORRECTIONS = [
+    (r"Luminex works <strong>directly, not through resellers</strong>\. Its team measures, supplies, installs and services windows and doors in Paro",
+     "Luminex’s own team measures, supplies, installs and services windows and doors in Paro"),
+]
 soup = BeautifulSoup(open(src, encoding="utf-8").read(), "html.parser")
 SITE = re.compile(r"^https?://(www\.)?luminexwindow\.com")
 KEEP_ATTRS = {"a": {"href"}, "td": {"colspan", "rowspan"}, "th": {"colspan", "rowspan", "scope"}}
@@ -39,7 +48,7 @@ def inner(el):
     return re.sub(r"\s+", " ", el.decode_contents()).strip()
 
 
-# Three comparison tables in the 23 Dec document lost their second-option column (the header reads
+# Comparison tables in both documents lost their last column (the header reads
 # "| Sliding windows | Casement windows" and only the sliding/uPVC values survive). The missing column is
 # filled from what the same posts say in their prose; Digipuush has been asked to confirm.
 MISSING_COLUMN = {
@@ -49,6 +58,17 @@ MISSING_COLUMN = {
         "Ventilation": "The full opening",
         "Sealing": "Tighter: the sash presses on the gaskets", "Sealing against cold and dust": "Tighter: the sash presses on the gaskets",
         "Best for": "Bedrooms, heated rooms and rooms facing a noisy road",
+    },
+    "System aluminium doors": {
+        "Insulation": "Good with a thermal break", "Frame look": "Slim frames, more glass",
+        "Large openings": "Very large sliding and folding openings", "Maintenance": "Low",
+        "Best for": "Large sliding and folding doors, villas, commercial buildings",
+    },
+    "Wood": {
+        "Durability": "Good only with regular treatment; can rot, warp and attract termites",
+        "Insulation": "Good", "Maintenance": "High: regular painting and treatment",
+        "Monsoon and humidity": "Poor: swells and warps without treatment",
+        "Slim frames, big glass": "Limited", "Starting price (Luminex)": "Not supplied by Luminex",
     },
     "System aluminium windows": {
         "Starting price": "₹950/sq ft", "Insulation": "Good; best with thermal-break profiles",
@@ -60,29 +80,31 @@ MISSING_COLUMN = {
 
 
 def repair_table(table):
+    """Header "| A | B" with the B values missing -> header "", A, B and a filled-in B column."""
     head = table.find("tr")
     if not head:
         return
     cells = head.find_all(["th", "td"])
-    if len(cells) != 2 or not text(cells[0]).startswith("|"):
+    if len(cells) < 2 or not text(cells[0]).startswith("|"):
         return
-    first, second = text(cells[0]).lstrip("| ").strip(), text(cells[1])
-    fill = MISSING_COLUMN.get(second)
+    labels = [text(c).lstrip("| ").strip() for c in cells]
+    missing = labels[-1]
+    fill = MISSING_COLUMN.get(missing)
     if fill is None:
-        raise SystemExit(f"Broken table with no fix: {first} / {second}")
-    cells[0].string = ""
-    cells[1].string = first
-    new = soup.new_tag(cells[1].name); new.string = second; head.append(new)
-    for tr in table.find_all("tr")[1:]:
+        raise SystemExit(f"Broken table with no fix: {labels}")
+    for c, label in zip(cells, [""] + labels[:-1]):
+        c.string = label
+    new = soup.new_tag(cells[-1].name); new.string = missing; head.append(new)
+    body = table.find("tbody") or table
+    for tr in body.find_all("tr"):
+        if tr is head:
+            continue
         tds = tr.find_all(["td", "th"])
         label = text(tds[0])
         if label not in fill:
-            raise SystemExit(f"No value for row {label!r} in {second}")
+            raise SystemExit(f"No value for row {label!r} in {missing}")
         td = soup.new_tag("td"); td.string = fill[label]; tr.append(td)
-    if tr := table.find("tbody"):
-        for row in tr.find_all("tr"):
-            row.find(["td", "th"]).name = "th"
-            row.find("th")["scope"] = "row"
+        tds[0].name = "th"; tds[0]["scope"] = "row"
 
 
 def blockquote_to_list(bq):
@@ -123,25 +145,36 @@ def tree(fragment_html):
 
 body = soup.body or soup
 nodes = [n for n in body.children if isinstance(n, Tag)]
-starts = [i for i, n in enumerate(nodes) if n.name == "p" and re.match(r"BLOG POST \d+ OF \d+", text(n))]
+def is_publishing_table(n):
+    if n.name != "table":
+        return False
+    row = n.find("tr")
+    cells = row.find_all(["td", "th"]) if row else []
+    return len(cells) == 2 and text(cells[0]).lower() in ("url slug", "url (keep)")
+
+
+FAQ_HEADS = ("faqs", "faq", "frequently asked questions")
+starts = [i for i, n in enumerate(nodes) if is_publishing_table(n)]
 posts = []
 for k, s in enumerate(starts):
+    table = nodes[s]
     chunk = nodes[s + 1 : starts[k + 1] if k + 1 < len(starts) else len(nodes)]
-    table = next(n for n in chunk if n.name == "table")
     meta = {}
     for tr in table.find_all("tr"):
         cells = tr.find_all(["td", "th"])
         if len(cells) == 2:
-            meta[text(cells[0]).lower()] = text(cells[1])
-    slug = meta["url slug"].strip().removeprefix("/blog/")
-    seo_title = re.sub(r"\s*\(\d+ chars\)$", "", meta["seo title"])
-    desc = re.sub(r"\s*\(\d+ chars\)$", "", meta["meta description"])
-    h1i = next(i for i, n in enumerate(chunk) if n.name == "h1")
-    title = text(chunk[h1i])
+            meta[re.sub(r"\s*\((keep)\)$", "", text(cells[0]).lower())] = text(cells[1])
+    slug = (meta.get("url slug") or meta["url"]).strip().removeprefix("/blog/")
+    seo_title = re.sub(r"\s*\(\d+ chars\)$", "", meta.get("seo title") or meta["title tag"])
+    desc = re.sub(r"\s*\(\d+ chars\)$", "", meta.get("meta description") or meta["meta"])
+    h1i = next(i for i, n in enumerate(chunk) if n.name == "h1" or (n.name == "p" and text(n).startswith("H1:")))
+    title = re.sub(r"^H1:\s*", "", text(chunk[h1i]))
     quick, parts, faqs, in_faq, q = "", [], [], False, None
     for n in chunk[h1i + 1 :]:
+        if n.name == "h1" or (n.name == "p" and re.match(r"BLOG POST \d+ OF \d+", text(n))):
+            break  # end of this post (next post's marker, or the next appendix)
         clean(n)
-        if n.name == "h2" and text(n).lower() in ("faqs", "faq", "frequently asked questions"):
+        if n.name in ("h2", "h3") and text(n).lower() in FAQ_HEADS:
             in_faq = True
             continue
         if in_faq:
@@ -163,11 +196,13 @@ for k, s in enumerate(starts):
         elif n.name == "table":
             repair_table(n)
             parts.append(f'<div class="table-wrap">{n}</div>')
-        elif n.name in ("h1",):
-            parts.append(f"<h2>{inner(n)}</h2>")
+        elif n.name in ("h1", "h3"):
+            parts.append(f"<h2>{inner(n)}</h2>")  # the page title is the H1; article sections are H2
         else:
             parts.append(str(n))
     html = re.sub(r"\s+", " ", "".join(parts))
+    for pat, rep in CORRECTIONS:
+        html = re.sub(pat, rep, html)
     posts.append({
         "slug": slug, "title": title, "seoTitle": seo_title, "description": desc,
         "primaryKeyword": meta.get("primary keyword", ""), "quickAnswer": tree(quick), "body": tree(html),
@@ -178,10 +213,13 @@ for k, s in enumerate(starts):
         print("CHECK lengths", slug, len(seo_title), len(desc), file=sys.stderr)
 
 with open(out, "w", encoding="utf-8") as f:
-    f.write("// Generated by scripts/import-blog-docx.py from the Digipuush \"14 Blog Posts\" document (23 Dec 2026).\n")
+    f.write(f"// Generated by scripts/import-blog-docx.py from a Digipuush document ({src.rsplit('/', 1)[-1]}).\n")
     f.write("// Edit the document and re-run the script rather than editing this file by hand.\n")
-    f.write('import type { RichNode } from "@/components/RichText";\nexport type GuidePost = { slug: string; title: string; seoTitle: string; description: string; primaryKeyword: string; quickAnswer: RichNode[]; body: RichNode[]; faqs: { q: string; a: RichNode[] }[]; words: number };\n\n')
-    f.write("export const guidePosts: GuidePost[] = " + json.dumps(posts, ensure_ascii=False, indent=1) + ";\n")
+    if export_name == "guidePosts":
+        f.write('import type { RichNode } from "@/components/RichText";\nexport type GuidePost = { slug: string; title: string; seoTitle: string; description: string; primaryKeyword: string; quickAnswer: RichNode[]; body: RichNode[]; faqs: { q: string; a: RichNode[] }[]; words: number };\n\n')
+    else:
+        f.write('import type { GuidePost } from "./blog-posts";\n\n')
+    f.write(f"export const {export_name}: GuidePost[] = " + json.dumps(posts, ensure_ascii=False, indent=1) + ";\n")
 print(len(posts), "posts;", sum(len(p["faqs"]) for p in posts), "FAQs")
 for p in posts:
     print(p["slug"], "| faqs", len(p["faqs"]), "| words", p["words"], "|", len(p["seoTitle"]), len(p["description"]))

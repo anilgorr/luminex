@@ -5,6 +5,7 @@
 import { site } from "./site";
 import { bhutanPages } from "./locations-bhutan";
 import { hillPages } from "./locations-hills";
+import { withLocal } from "./location-local";
 
 import { P, example, sharedFacts, type LocationPage } from "./location-common";
 export type { LocationPage, Section } from "./location-common";
@@ -377,5 +378,7 @@ const phase1: LocationPage[] = [
 export const locationPath = (l: LocationPage) => l.path ?? `/${l.citySlug}/${l.slug}`;
 export const getLocationByPath = (segments: string[]) => all().find((l) => locationPath(l) === "/" + segments.join("/"));
 
-function all(): LocationPage[] { return [...phase1, ...bhutanPages, ...hillPages]; }
+function all(): LocationPage[] {
+  return [...phase1, ...bhutanPages, ...hillPages].map((l) => withLocal(l, locationPath(l)));
+}
 export const locations: LocationPage[] = all();

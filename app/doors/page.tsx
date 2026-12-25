@@ -10,5 +10,5 @@ export const metadata: Metadata = metaFor("/doors", {
   description: "Explore Luminex entry doors, sliding patio doors and folding door systems in uPVC, hybrid and aluminium-clad — custom made and professionally installed across India and Bhutan.",
 });
 export default function Doors() {
-  return (<><PageHeader image="/images/headers/doors-courtyard-sliding.jpg" title="Doors" crumbs={[{ label: "Doors" }]} /><ProductGroups groups={doorGroups} /><CtaBox /></>);
+  return (<><PageHeader image="/images/headers/doors-courtyard-sliding.jpg" title="Doors" crumbs={[{ label: "Doors" }]} path="/doors" /><ProductGroups groups={doorGroups} /><CtaBox /></>);
 }

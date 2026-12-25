@@ -13,7 +13,7 @@ export const metadata: Metadata = metaFor("/press", {
 export default function Press() {
   return (
     <>
-      <PageHeader image="/images/headers/press-facade-skyline.jpg" title="Press coverage" crumbs={[{ label: "Press coverage" }]} />
+      <PageHeader image="/images/headers/press-facade-skyline.jpg" title="Press coverage" crumbs={[{ label: "Press coverage" }]} path="/press" />
       <section className="section section-bg-lines">
         <div className="container">
           <SectionTitle eyebrow="In the news" title="Luminex® in the press" />

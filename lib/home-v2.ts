@@ -71,7 +71,7 @@ export const about = {
     "Luminex manufactures uPVC and system aluminium windows and doors in Siliguri: sliding, casement and tilt-and-turn windows, sliding and folding doors, and glazed walls for homes, hotels and offices.",
     "Every opening is measured, made and installed by our own people, so the warranty and the performance hold. Samples are on display at our Siliguri office.",
   ],
-  stat: { value: "98%", label: "happy customers" },
+  stat: { value: "Schüco", label: "official channel partner" },
   image: { src: "/images/luminex-about.jpg", alt: "Corner of a house with white multi-pane uPVC casement windows" },
 };
 

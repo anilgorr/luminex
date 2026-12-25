@@ -13,7 +13,7 @@ export const metadata: Metadata = metaFor("/faq", {
 export default function FaqPage() {
   return (
     <>
-      <PageHeader image="/images/headers/faq-workplace.jpg" title="FAQs" crumbs={[{ label: "FAQs" }]} />
+      <PageHeader image="/images/headers/faq-workplace.jpg" title="FAQs" crumbs={[{ label: "FAQs" }]} path="/faq" />
       <section className="section section-bg-lines faq-page">
         <div className="container" style={{ maxWidth: 960 }}>
           <SectionTitle eyebrow="Frequently asked questions" title="Answers to your most asked questions" center>
