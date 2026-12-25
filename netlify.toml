@@ -1,0 +1,10 @@
+# Netlify builds the site as a static export, the same output as the zips uploaded by hand
+# (scripts/build-static.sh), and publishes it whenever `main` is pushed.
+# These settings override the build command and publish directory set in the Netlify UI.
+[build]
+  command = "bash scripts/export-static.sh production"
+  publish = "out"
+
+[build.environment]
+  # Static export: don't let the Next.js runtime turn the site into server functions.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
