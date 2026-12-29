@@ -53,13 +53,13 @@ export const bhutanPages: LocationPage[] = [
     metaDescription:
       "Luminex supplies and installs uPVC and system aluminium windows and doors across Bhutan, with a coordination desk in Thimphu and teams in Paro and Phuentsholing. From ₹495/sq ft, delivered in 30–60 days, no paperwork for you.",
     answer:
-      "Luminex Windows supplies and installs uPVC and system aluminium windows and doors across Bhutan, with a liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, and a dealer in Gelephu. uPVC windows start at ₹495 per sq ft — the same as in India — delivered to site in 30–60 days with no paperwork for the customer.",
+      "Luminex Windows supplies and installs uPVC and system aluminium windows and doors across Bhutan, with a liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, and authorised dealers in Thimphu and Gelephu. uPVC windows start at ₹495 per sq ft — the same as in India — delivered to site in 30–60 days with no paperwork for the customer.",
     facts: bhutanFacts("Thimphu, Paro and Phuentsholing"),
     sections: [
       {
         h2: "Windows and doors across Bhutan",
         body: [
-          "Luminex is an official Schüco channel partner with a Bhutan liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing. Luminex also has a dealer in Gelephu. Homes, hotels and commercial buildings across Bhutan are served from these offices, backed by the Siliguri office in India. Installation is done by Bhutan-based teams, supported by teams from India that travel in for larger jobs.",
+          "Luminex is an official Schüco channel partner with a Bhutan liaison and coordination desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing. Luminex also has authorised dealers in Thimphu (Evercrest Interiors & uPVC Solutions, Babesa) and Gelephu (Titan Tools and Hardware, Trashiling, GMC). Homes, hotels and commercial buildings across Bhutan are served from these offices, backed by the Siliguri office in India. Installation is done by Bhutan-based teams, supported by teams from India that travel in for larger jobs.",
         ],
         bullets: [
           "uPVC sliding and casement windows",
@@ -135,8 +135,8 @@ export const bhutanPages: LocationPage[] = [
     metaDescription:
       "uPVC, aluminium, sliding and casement windows in Thimphu from Luminex — Bhutan coordination desk in Changbangdu, own installation team and local service. From ₹495/sq ft, installed in 30–60 days.",
     answer:
-      "Luminex Windows has its Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, with an installation team and a service team. It supplies uPVC windows from ₹495 per sq ft and system aluminium windows from ₹950 per sq ft — sliding and casement — installed within 30–60 days. Luminex is an official Schüco channel partner.",
-    facts: bhutanFacts("Bhutan Liaison & Coordination Desk, Changbangdu, Thimphu · installation team · service team"),
+      "Luminex Windows has its Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, with an installation team and a service team, and an authorised dealer in Babesa: Evercrest Interiors & uPVC Solutions. It supplies uPVC windows from ₹495 per sq ft and system aluminium windows from ₹950 per sq ft — sliding and casement — installed within 30–60 days. Luminex is an official Schüco channel partner.",
+    facts: bhutanFacts("Bhutan Liaison & Coordination Desk, Changbangdu, Thimphu · dealer: Evercrest Interiors & uPVC Solutions, Babesa · installation team · service team"),
     sections: [
       {
         h2: "uPVC window prices in Thimphu",
@@ -226,7 +226,7 @@ export const bhutanPages: LocationPage[] = [
       {
         h2: "Windows in Gelephu",
         body: [
-          "Luminex has a dealer in Gelephu. Gelephu lies in the same warm, humid south as Phuentsholing, so the same advice applies: rain-tight uPVC or system aluminium windows, good drainage and low-E glass. Prices are the same as in the rest of Bhutan and India.",
+          "Luminex's dealer in Gelephu is Titan Tools and Hardware in Trashiling, Gelephu Mindfulness City (contact Mr. Raghu, +975 1734 6096). Gelephu lies in the same warm, humid south as Phuentsholing, so the same advice applies: rain-tight uPVC or system aluminium windows, good drainage and low-E glass. Prices are the same as in the rest of Bhutan and India.",
         ],
       },
     ],

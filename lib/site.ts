@@ -113,6 +113,16 @@ export const nav: NavItem[] = [
 // Registered trade mark (client, 4 Nov): use on prominent brand mentions in visible copy, not in titles or schema.
 export const brandMark = "Luminex®";
 
+// Authorised dealers in Bhutan (client WhatsApp, 24 Dec 2026). Shown on /contact, /bhutan, Thimphu and
+// Phuentsholing (Gelephu section) pages, with LocalBusiness JSON-LD (components/BhutanDealers.tsx).
+export type Dealer = { city: string; name: string; address: string; contact: string; phone: string; email?: string };
+export const bhutanDealers: Dealer[] = [
+  { city: "Thimphu", name: "Evercrest Interiors & uPVC Solutions", address: "Opposite Twin Building, Near Sketchers, Babesa, Thimphu, Bhutan",
+    contact: "Mr. Pradhan", phone: "+975 1716 4066" },
+  { city: "Gelephu", name: "Titan Tools and Hardware", address: "Trashiling, Gelephu Mindfulness City (GMC), Bhutan",
+    contact: "Mr. Raghu", phone: "+975 1734 6096", email: "titantoolsandhardware@gmail.com" },
+];
+
 export const telHref = (p: string) => "tel:" + p.replace(/[^\d+]/g, "");
 
 export const reasons = [
@@ -158,7 +168,7 @@ export const faqs = [
   },
   {
     q: "Do you have a partner or dealer in Bhutan?",
-    a: "Luminex has its own Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, plus a service team in Thimphu. It also has a dealer in Gelephu. Service calls in Bhutan are attended within 2 business days. Contact Luminex Bhutan on WhatsApp at +975 1712 8800.",
+    a: "Luminex has its own Bhutan Liaison & Coordination Desk in Changbangdu, Thimphu, and installation teams serving Thimphu, Paro and Phuentsholing, plus a service team in Thimphu. Its authorised dealers are Evercrest Interiors & uPVC Solutions in Babesa, Thimphu (Mr. Pradhan, +975 1716 4066) and Titan Tools and Hardware in Trashiling, Gelephu Mindfulness City (Mr. Raghu, +975 1734 6096). Service calls in Bhutan are attended within 2 business days. Contact Luminex Bhutan on WhatsApp at +975 1712 8800.",
   },
   {
     q: "How much do uPVC windows cost?",

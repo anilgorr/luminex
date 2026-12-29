@@ -5,6 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import SectionTitle from "@/components/SectionTitle";
 import Reveal from "@/components/Reveal";
 import LeadForm from "@/components/LeadForm";
+import BhutanDealers from "@/components/BhutanDealers";
 import { site, telHref, waLink } from "@/lib/site";
 
 export const metadata: Metadata = metaFor("/contact", {
@@ -34,6 +35,7 @@ export default function Contact() {
               <p style={{ marginTop: 12 }}><a href={waLink("india")} target="_blank" rel="noopener noreferrer"><strong>WhatsApp India →</strong></a></p>
               <p><a href={waLink("bhutan")} target="_blank" rel="noopener noreferrer"><strong>WhatsApp Bhutan →</strong></a></p></div></Reveal>
           </div>
+          <BhutanDealers />
         </div>
       </section>
       <section className="section" style={{ paddingTop: 0 }}>

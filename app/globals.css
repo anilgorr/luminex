@@ -561,3 +561,15 @@ textarea.field { min-height: 150px; resize: vertical; }
 .stats.stats-4 .stat span { text-transform: none; display: block; line-height: 1.45em; }
 .customer-badge strong { font-size: 34px; }
 @media (max-width: 767px) { .customer-badge strong { font-size: 26px; } .stats.stats-4 { grid-template-columns: 1fr 1fr; } .stats.stats-4 .stat strong { font-size: 26px; } }
+
+/* Bhutan dealers (29 Dec) */
+.dealers { margin-top: 40px; }
+.dealers h2 { margin-bottom: 8px; }
+.dealers-intro { margin-bottom: 20px; }
+.dealers-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.dealer-card { background: var(--secondary); border-left: 4px solid var(--accent); padding: 22px 24px; }
+.dealer-card h3 { font-size: 20px; margin: 6px 0 10px; color: var(--black); }
+.dealer-card address { font-style: normal; }
+.dealer-card p { margin: 0 0 6px; font-size: 16px; }
+.dealer-card a { color: var(--primary); font-weight: 600; }
+.dealer-city { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }

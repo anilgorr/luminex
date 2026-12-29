@@ -14,7 +14,8 @@ export function GET() {
 - Partner status: ${site.partner}
 - Siliguri office: ${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}, India
 - Offices: ${site.offices.map((o) => `${o.label} (${o.country}) — ${o.role}`).join("; ")}
-- Serves: North Bengal, Sikkim, the Northeast (Guwahati, Shillong) and Bhutan (Thimphu, Paro, Phuentsholing; dealer in Gelephu)
+- Serves: North Bengal, Sikkim, the Northeast (Guwahati, Shillong) and Bhutan (Thimphu, Paro, Phuentsholing, Gelephu)
+- Bhutan dealers: Evercrest Interiors & uPVC Solutions, Opposite Twin Building, Near Sketchers, Babesa, Thimphu (Mr. Pradhan, +975 1716 4066); Titan Tools and Hardware, Trashiling, Gelephu Mindfulness City (Mr. Raghu, +975 1734 6096, titantoolsandhardware@gmail.com)
 - Phone / WhatsApp (India): ${site.phones.india.join(", ")}
 - Phone / WhatsApp (Bhutan): ${site.phones.bhutan.join(", ")}
 - Email: ${site.emails.join(", ")}

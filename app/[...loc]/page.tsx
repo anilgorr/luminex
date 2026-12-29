@@ -13,6 +13,7 @@ import { ArrowDown } from "@/components/Icons";
 import { locations, getLocationByPath, locationPath } from "@/lib/locations";
 import { site, waLink } from "@/lib/site";
 import { guideLinks } from "@/lib/guide-links";
+import BhutanDealers from "@/components/BhutanDealers";
 
 type Params = { params: Promise<{ loc: string[] }> };
 
@@ -27,6 +28,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!l) return {};
   return metaFor(locationPath(l), { title: `${l.metaTitle} | Luminex Windows`, description: l.metaDescription, image: l.image });
 }
+
+// Pages that list Bhutan dealers, and which ones.
+const dealerCities: Record<string, string[]> = {
+  "/bhutan": ["Thimphu", "Gelephu"],
+  "/bhutan/thimphu": ["Thimphu"],
+  "/bhutan/phuentsholing": ["Gelephu"],
+};
 
 export default async function LocationPageView({ params }: Params) {
   const { loc } = await params;
@@ -77,6 +85,7 @@ export default async function LocationPageView({ params }: Params) {
                 {s.bullets && <ul className="check-list">{s.bullets.map((b) => <li key={b} style={{ textTransform: "none" }}>{b}</li>)}</ul>}
               </Reveal>
             ))}
+            {dealerCities[locationPath(l)] && <BhutanDealers cities={dealerCities[locationPath(l)]} />}
           </article>
           <aside>
             <div className="shine loc-img"><Image src={l.image} alt={`${l.product} — Luminex, ${l.city}`} width={600} height={700} sizes="(max-width: 991px) 100vw, 35vw" /></div>
