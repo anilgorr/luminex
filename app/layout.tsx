@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -9,7 +9,16 @@ import Analytics from "@/components/Analytics";
 import ChromeGate from "@/components/ChromeGate";
 import { site } from "@/lib/site";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700", "800"], variable: "--font-jakarta", display: "swap" });
+// Self-hosted (variable, latin subset, SIL OFL) so builds don't depend on Google Fonts being reachable:
+// a Google Fonts hiccup failed the Netlify build on 29 Dec. Same family, subset and weights as before.
+const jakarta = localFont({
+  src: "./fonts/PlusJakartaSans-latin-variable.woff2",
+  weight: "300 800",
+  style: "normal",
+  variable: "--font-jakarta",
+  display: "swap",
+  fallback: ["system-ui", "Segoe UI", "Arial", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   // Google Search Console ownership (Anil, 23 Nov 2026).
